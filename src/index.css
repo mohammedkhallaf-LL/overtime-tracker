@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-surface-0 text-ink-primary font-body antialiased;
+    margin: 0;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-surface-1;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-surface-3 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-ink-muted;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-surface-1 border border-surface-3/50 rounded-2xl backdrop-blur-sm;
+  }
+  .glass-card-alt {
+    @apply bg-surface-2 border border-surface-3/60 rounded-xl;
+  }
+  .input-field {
+    @apply bg-surface-2 border border-surface-3 rounded-lg px-3 py-2 text-sm text-ink-primary 
+           placeholder:text-ink-muted outline-none transition-all duration-200
+           focus:border-neon-blue/50 focus:ring-1 focus:ring-neon-blue/20;
+  }
+  .btn-primary {
+    @apply px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200
+           bg-neon-blue text-white hover:bg-neon-blue/80 active:scale-[0.97];
+  }
+  .btn-ghost {
+    @apply px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200
+           text-ink-secondary hover:bg-surface-2 hover:text-ink-primary;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider;
+  }
+  .alert-bar {
+    @apply flex items-start gap-3 px-4 py-3 rounded-xl border text-sm;
+  }
+}
